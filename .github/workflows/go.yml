@@ -9,6 +9,9 @@ on:
   pull_request:
     branches: [ "master" ]
 
+permissions:
+  contents: read
+
 jobs:
 
   build:
@@ -29,3 +32,9 @@ jobs:
 
     - name: Test
       run: go test -v ./...
+
+    - name: Check vulnerabilities (govulncheck)
+      uses: golang/govulncheck-action@v1
+      with:
+        go-version-input: 'stable'
+        repo-checkout: false
